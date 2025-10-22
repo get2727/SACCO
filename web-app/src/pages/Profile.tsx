@@ -119,12 +119,13 @@ setLoading(true)
               <img
               // src={preview ? preview : ProfilePlaceholder }
               src={
-                preview
-                  ? preview
-                  : profile?.profile.profile_image
-                  ? `${apiBaseUrl}${profile?.profile.profile_image}`
-                  : ProfilePlaceholder
-              }
+  preview
+    ? preview
+    : profile?.profile?.profile_image
+    ? `${apiBaseUrl}${profile.profile.profile_image}`
+    : ProfilePlaceholder
+}
+
                 alt="profile image"
                 className=" w-48 h-48 rounded-full mx-auto object-fill"
               />

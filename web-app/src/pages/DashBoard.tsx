@@ -115,14 +115,23 @@ const DashBoard = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {transactions.slice(0, 10).map((transaction) => (
-                  <TableRow key={transaction.transaction_id}>
-                    <TableCell>{transaction.account}</TableCell>
-                    <TableCell>{transaction.transaction_type}</TableCell>
-                    <TableCell className="">${transaction.amount}</TableCell>
-                    <TableCell>{transaction.transaction_date.toString()}</TableCell>
-                  </TableRow>
-                ))}
+                {Array.isArray(transactions) && transactions.length > 0
+  ? transactions.slice(0, 10).map((transaction) => (
+      <TableRow key={transaction.transaction_id}>
+        <TableCell>{transaction.account || "-"}</TableCell>
+        <TableCell>{transaction.transaction_type || "-"}</TableCell>
+        <TableCell className="">${transaction.amount || 0}</TableCell>
+        <TableCell>{transaction.transaction_date?.toString() || "-"}</TableCell>
+      </TableRow>
+    ))
+  : (
+      <TableRow>
+        <TableCell colSpan={4} style={{ textAlign: "center" }}>
+          No transactions found
+        </TableCell>
+      </TableRow>
+    )}
+
               </TableBody>
             </Table>
           </CardContent>
@@ -137,17 +146,22 @@ const DashBoard = () => {
               <div>Status</div>
               <div>Amount</div>
             </div>
-            {loans.slice(0, 10).map((loan) => (
-              <div key={loan.loan_id} className="flex justify-between gap-4">
-                <div>{loan.account}</div>
-                <div>
-                  <Badge className="text-xs" variant="outline">
-                  {loan.loan_status}
-                  </Badge>
-                </div>
-                <div className="font-medium">{loan.amount}</div>
-              </div>
-            ))}
+            {Array.isArray(loans) && loans.length > 0
+  ? loans.slice(0, 10).map((loan) => (
+      <div key={loan.loan_id} className="flex justify-between gap-4">
+        <div>{loan.account || "-"}</div>
+        <div>
+          <Badge className="text-xs" variant="outline">
+            {loan.loan_status || "-"}
+          </Badge>
+        </div>
+        <div className="font-medium">{loan.amount || 0}</div>
+      </div>
+    ))
+  : (
+      <div className="text-center col-span-3">No loans found</div>
+    )}
+
           </CardContent>
         </Card>
       </div>

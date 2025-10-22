@@ -16,7 +16,11 @@ const columns: ColumnDef<UserProps>[] = [
     cell: ({ row }) => {
       return (
         <img
-          src={row.original.profile.profile_image ? row.original.profile.profile_image.toString() : ProfilePlaceholder}
+         src={
+  row.original?.profile?.profile_image
+    ? row.original.profile.profile_image.toString()
+    : ProfilePlaceholder
+}
           alt={row.original.username}
           className="w-10 h-10 rounded-full"
         />

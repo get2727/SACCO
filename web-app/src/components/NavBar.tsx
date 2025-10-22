@@ -86,7 +86,11 @@ const NavBar: FC<NavBarProps> = ({
         <div>
           <img
             className="rounded-full  border border-white w-10 h-10"
-            src={ profile?.profile.profile_image ? `${apiBaseUrl}${profile?.profile.profile_image}` : ProfilePlaceholder}
+            src={
+  profile?.profile?.profile_image
+    ? `${apiBaseUrl}${profile.profile.profile_image}`
+    : ProfilePlaceholder
+}
             // src={ProfileImage}
             alt=" mr Isaac"
             onClick={handleShowDropdown}
@@ -102,7 +106,8 @@ const NavBar: FC<NavBarProps> = ({
               <p className="">
                 {profile?.username}
                 <small className="bg-blue-700 dark:bg-blue-950 rounded-md text-white text-xs p-0.5">
-                  {profile?.profile.role_display}
+                  {profile?.profile?.role_display || "No role assigned"}
+
                 </small>
               </p>
               <p className="pb-2">{profile?.email}</p>
